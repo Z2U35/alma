@@ -1853,6 +1853,7 @@ func New(cfg Config) *Server {
 	}
 	claudeSvc.Register(r)
 	acpSvc := &acproutes.Service{Host: acpsession.DefaultHost()}
+	s.herdrSvc.ReadCodexSkills = acpSvc.ReadCodexSkills
 	acpSvc.Register(r) // G186
 	s.quotas(claudeSvc, acpSvc).Register(r)
 	copilotSvc := &copilot.Service{DataDir: s.cfg.DataDir, DB: s.DB}
